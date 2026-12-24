@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flasha Mimer / Meshtastic</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0e1116; color: #e6e9ef; line-height: 1.5;
+    display: flex; justify-content: center; padding: 24px 16px 64px;
+  }
+  main { width: 100%; max-width: 560px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: #9aa4b2; margin: 0 0 24px; font-size: .95rem; }
+  .card {
+    background: #161b22; border: 1px solid #2a313c; border-radius: 14px;
+    padding: 20px; margin: 0 0 16px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+  .card p { margin: 0 0 14px; color: #c3cad6; font-size: .92rem; }
+  .mimer { border-color: #3b6ea5; }
+  .mesht { border-color: #3fae6b; }
+  esp-web-install-button { display: inline-block; }
+  .btn {
+    display: inline-block; text-decoration: none; cursor: pointer;
+    background: #2f81f7; color: #fff; border: 0; border-radius: 9px;
+    padding: 11px 18px; font-size: 1rem; font-weight: 600;
+  }
+  .btn.green { background: #2ea043; }
+  .note {
+    background: #1b1f27; border: 1px solid #2a313c; border-radius: 12px;
+    padding: 14px 16px; font-size: .85rem; color: #9aa4b2;
+  }
+  .note b { color: #e6e9ef; }
+  code { background: #0b0e13; padding: 1px 5px; border-radius: 5px; font-size: .85em; }
+  .warn { color: #f0b33f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Flasha kortet</h1>
+  <p class="sub">Heltec WiFi LoRa 32 V4 (ESP32-S3) &middot; via USB-kabel fr&aring;n dator eller Android.</p>
+
+  <!-- VÅR FIRMWARE -->
+  <section class="card mimer">
+    <h2>&#9889; Mimer &ndash; MJ&Ouml;LNER + MESH</h2>
+    <p>V&aring;r egna firmware: krypterad LoRa-mesh, GPS, SOS och WiFi-deauth (eget n&auml;t / tr&auml;ning).</p>
+    <esp-web-install-button manifest="manifest-mimer.json">
+      <button class="btn" slot="activate">Installera Mimer</button>
+      <span slot="unsupported">Din webbl&auml;sare st&ouml;der inte flashning &ndash; anv&auml;nd Chrome eller Edge.</span>
+      <span slot="not-allowed">M&aring;ste &ouml;ppnas &ouml;ver https (eller localhost).</span>
+    </esp-web-install-button>
+  </section>
+
+  <!-- MESHTASTIC (från din egen sida) -->
+  <section class="card mesht">
+    <h2>&#128225; Meshtastic</h2>
+    <p>Publikt LoRa-mesh med telefonapp. Flashas h&auml;rifr&aring;n med Meshtastics factory-fil
+       (<code>meshtastic.bin</code>) som ligger bredvid den h&auml;r sidan.</p>
+    <esp-web-install-button manifest="manifest-meshtastic.json">
+      <button class="btn green" slot="activate">Installera Meshtastic</button>
+      <span slot="unsupported">Din webbl&auml;sare st&ouml;der inte flashning &ndash; anv&auml;nd Chrome eller Edge.</span>
+      <span slot="not-allowed">M&aring;ste &ouml;ppnas &ouml;ver https (eller localhost).</span>
+    </esp-web-install-button>
+    <p style="margin:12px 0 0"><small>Senaste Meshtastic-version h&auml;mtas vid behov fr&aring;n
+       deras officiella sida: <a href="https://flasher.meshtastic.org/" target="_blank" rel="noopener">flasher.meshtastic.org</a>.</small></p>
+  </section>
+
+  <div class="note">
+    <p style="margin:0 0 8px"><b>S&aring; h&auml;r g&ouml;r du</b></p>
+    1. Anv&auml;nd <b>Chrome</b> eller <b>Edge</b> p&aring; dator eller Android (fungerar <span class="warn">ej p&aring; iPhone</span>).<br>
+    2. Koppla kortet med USB-kabel.<br>
+    3. Tryck p&aring; knappen ovan, v&auml;lj kortets COM-/USB-port, och v&auml;nta.<br>
+    4. Byta tillbaka? Klicka bara p&aring; den andra firmwarens knapp n&auml;sta g&aring;ng &ndash; kabeln skriver
+       hela chippet, s&aring; du kan byta fram och tillbaka hur m&aring;nga g&aring;nger du vill.<br><br>
+    <b>Filer som ska ligga bredvid sidan:</b> <code>mimer.merged.bin</code> och
+    <code>meshtastic.bin</code>
+    (se <code>FLASH-README.md</code> f&ouml;r hur du exporterar dem fr&aring;n Arduino).<br>
+    <b>Internet:</b> den delade https-l&auml;nken beh&ouml;ver n&auml;t f&ouml;r att laddas (g&ouml;rs hemma).
+    K&ouml;r du mappen lokalt p&aring; din egen dator (<code>localhost</code>) med allt bredvid, funkar den
+    <b>helt offline</b>.
+  </div>
+</main>
+
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</body>
+</html>

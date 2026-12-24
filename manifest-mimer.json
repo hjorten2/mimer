@@ -1,0 +1,13 @@
+{
+  "name": "Mimer (MJÖLNER + MESH)",
+  "version": "6",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        { "path": "mimer.merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
